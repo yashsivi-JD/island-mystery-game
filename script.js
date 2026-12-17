@@ -245,6 +245,12 @@
       button.addEventListener("click", item.action);
       modalButtons.append(button);
     });
+    focusModal();
+  }
+
+  function focusModal() {
+    const firstButton = modalButtons.querySelector("button:not(:disabled)");
+    (firstButton || modalTitle).focus();
   }
 
   function hideModal() {
@@ -328,6 +334,7 @@
     back.textContent = "BACK";
     back.addEventListener("click", showStart);
     modalButtons.append(summary, grid, back);
+    focusModal();
   }
 
   function showInstructions(returnTo = "start") {
@@ -528,6 +535,7 @@
     cancelButton.addEventListener("click", hideModal);
     controls.append(tryButton, clearButton, cancelButton);
     modalButtons.append(controls);
+    focusModal();
   }
 
   function updatePuzzleSequence() {
@@ -1516,6 +1524,23 @@
   document.addEventListener("keydown", (event) => {
     const key = event.key.toLowerCase();
     if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) event.preventDefault();
+    if (key === "tab" && !modalLayer.classList.contains("hidden")) {
+      const buttons = modalButtons.querySelectorAll("button:not(:disabled)");
+      const firstButton = buttons[0];
+      const lastButton = buttons[buttons.length - 1];
+      const focusOutsideModal = !modalLayer.contains(document.activeElement);
+      if (!firstButton) {
+        event.preventDefault();
+        modalTitle.focus();
+      } else if (event.shiftKey && (document.activeElement === firstButton || focusOutsideModal)) {
+        event.preventDefault();
+        lastButton.focus();
+      } else if (!event.shiftKey && (document.activeElement === lastButton || focusOutsideModal)) {
+        event.preventDefault();
+        firstButton.focus();
+      }
+      return;
+    }
     if (key === "escape" && state.screen === "paused") {
       hideModal();
       return;
