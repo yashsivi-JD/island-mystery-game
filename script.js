@@ -1567,6 +1567,29 @@
   });
   document.addEventListener("keyup", (event) => keys.delete(event.key.toLowerCase()));
   window.addEventListener("blur", () => keys.clear());
+  document.querySelectorAll("#touch-controls [data-key]").forEach((button) => {
+    const key = button.dataset.key;
+    button.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      keys.add(key);
+      button.classList.add("pressed");
+      button.setPointerCapture(event.pointerId);
+    });
+    const release = () => {
+      keys.delete(key);
+      button.classList.remove("pressed");
+    };
+    button.addEventListener("pointerup", release);
+    button.addEventListener("pointercancel", release);
+    button.addEventListener("lostpointercapture", release);
+  });
+  document.querySelectorAll("#touch-controls [data-action]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (state.screen !== "playing") return;
+      if (button.dataset.action === "interact") interact();
+      else investigate();
+    });
+  });
   document.getElementById("pause-button").addEventListener("click", () => {
     if (state.screen === "playing") {
       showModal("paused", {

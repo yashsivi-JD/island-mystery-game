@@ -71,6 +71,18 @@
       </div>
 
       <div class="interaction-prompt" id="interaction-prompt" aria-live="polite"></div>
+      <div class="touch-controls" id="touch-controls" aria-label="Touch game controls">
+        <div class="touch-pad" role="group" aria-label="Movement">
+          <button type="button" class="touch-button touch-up" data-key="arrowup" aria-label="Move up">↑</button>
+          <button type="button" class="touch-button touch-left" data-key="arrowleft" aria-label="Move left">←</button>
+          <button type="button" class="touch-button touch-down" data-key="arrowdown" aria-label="Move down">↓</button>
+          <button type="button" class="touch-button touch-right" data-key="arrowright" aria-label="Move right">→</button>
+        </div>
+        <div class="touch-actions" role="group" aria-label="Actions">
+          <button type="button" class="touch-button" data-action="interact">Collect / Enter</button>
+          <button type="button" class="touch-button" data-action="investigate">Investigate</button>
+        </div>
+      </div>
     </section>
 
     <footer class="bottom-bar">
