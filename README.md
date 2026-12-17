@@ -45,32 +45,23 @@ The objective is to explore the island, uncover its secrets, and discover the ul
 ## 📂 Project Structure
 
 ```text
-Island-Mystery/
-│
+island-mystery-game/
 ├── index.html
 ├── style.css
 ├── script.js
-├── assets/
-│   ├── images/
-│   ├── audio/
-│   └── sprites/
-│
 └── README.md
 ```
-
-*Note: The actual project structure may vary depending on your implementation.*
 
 ## 🚀 How to Run the Project
 
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yashsivi-jd/island.git
+git clone https://github.com/yashsivi-JD/island-mystery-game.git
+cd island-mystery-game
 ```
 
-2. Open the project folder in VS Code.
-3. Open `index.html`.
-4. Run the project using Live Server or open it directly in a browser.
+2. Open `index.html` in a modern web browser. No build step or dependencies are required.
 
 ## 🎯 Objective
 
@@ -78,9 +69,7 @@ Explore all five levels, collect clues and artifacts, solve puzzles, unlock secr
 
 ## 🌐 Live Demo
 
-Play the game here:
-
-https://yashsivi-jd.github.io/island/
+GitHub Pages is not currently configured for this repository. Follow the local run instructions above to play the game.
 
 ## 👩‍💻 Developer
 
