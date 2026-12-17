@@ -25,8 +25,19 @@
   const WORLD = { width: 960, height: 600 };
   const keys = new Set();
   const PROGRESS_KEY = "islandMysteryProgress";
+  const SOUND_KEY = "islandMysterySound";
   const defaultProgress = () => ({ score: 0, highestScore: 0, levelScores: {}, cluesCollected: 0, completed: [], unlocked: 1 });
   const nonNegativeInteger = (value) => Number.isSafeInteger(value) && value >= 0 ? value : 0;
+  function readSoundPreference() {
+    try {
+      const saved = localStorage.getItem(SOUND_KEY);
+      return saved === "true" ? true : saved === "false" ? false : null;
+    } catch (error) {
+      console.warn("Could not read the Island Mystery sound preference.", error);
+      return null;
+    }
+  }
+
   function readProgress() {
     try {
       const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
@@ -60,6 +71,7 @@
     }
   }
   const progress = readProgress();
+  const soundPreference = readSoundPreference();
   const state = {
     screen: "start",
     level: 1,
@@ -70,7 +82,8 @@
     remaining: 0,
     time: 0,
     notificationUntil: 0,
-    soundOn: false,
+    soundOn: soundPreference === true,
+    soundPreference,
     audio: null,
     lastFrame: 0,
     effects: [],
@@ -81,7 +94,8 @@
     doorStage: 0,
     levelScore: 0,
     trapCooldown: 0,
-    storageWarningShown: false
+    storageWarningShown: false,
+    soundStorageWarningShown: false
   };
 
   const levels = {
@@ -408,7 +422,7 @@
     state.particles.length = 0;
     loadLevel(levelNumber);
     hideModal();
-    if (!state.audio && !state.soundOn) setSound(true);
+    if (!state.audio && (state.soundOn || state.soundPreference === null)) setSound(true);
     playSound("start");
   }
 
@@ -1412,8 +1426,7 @@
 
   function setSound(on) {
     state.soundOn = on;
-    document.getElementById("sound-button").textContent = on ? "♫" : "♪";
-    document.getElementById("sound-button").setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+    updateSoundButton();
     if (on) {
       startMusic();
       if (state.audio) setMusicTheme(state.level);
@@ -1421,6 +1434,22 @@
     else if (state.audio) {
       state.audio.musicGain.gain.setTargetAtTime(0, state.audio.context.currentTime, .15);
     }
+    state.soundPreference = state.soundOn;
+    try {
+      localStorage.setItem(SOUND_KEY, String(state.soundPreference));
+    } catch (error) {
+      console.warn("Could not save the Island Mystery sound preference.", error);
+      if (!state.soundStorageWarningShown) {
+        notify("Sound preference could not be saved in this browser.");
+        state.soundStorageWarningShown = true;
+      }
+    }
+  }
+
+  function updateSoundButton() {
+    const soundButton = document.getElementById("sound-button");
+    soundButton.textContent = state.soundOn ? "♫" : "♪";
+    soundButton.setAttribute("aria-label", state.soundOn ? "Turn sound off" : "Turn sound on");
   }
 
   function setMusicTheme(levelNumber) {
@@ -1437,9 +1466,7 @@
       if (!AudioContext) {
         notify("Audio is not supported in this browser.");
         state.soundOn = false;
-        const soundButton = document.getElementById("sound-button");
-        soundButton.textContent = "♪";
-        soundButton.setAttribute("aria-label", "Turn sound on");
+        updateSoundButton();
         return;
       }
       const context = new AudioContext();
@@ -1680,6 +1707,7 @@
 
   refreshHud();
   resizeCanvas();
+  updateSoundButton();
   showStart();
   requestAnimationFrame(gameLoop);
 })();
