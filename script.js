@@ -18,6 +18,7 @@
     total: document.getElementById("clue-total"),
     objective: document.getElementById("objective-value"),
     progress: document.getElementById("progress-value"),
+    campaignProgress: document.getElementById("campaign-progress"),
     timer: document.getElementById("timer-value"),
     timerCard: document.getElementById("timer-card")
   };
@@ -465,6 +466,7 @@
     hud.total.textContent = String(level.total);
     const completeCount = progress.completed.length;
     hud.progress.textContent = `${Math.round(completeCount / 5 * 100)}% · ${completeCount} / 5`;
+    hud.campaignProgress.value = completeCount;
     if (found < level.total) hud.objective.textContent = level.objective;
     else if (level.puzzle && !state.puzzleSolved) hud.objective.textContent = "Solve the marked puzzle";
     else if (level.doors && state.doorStage < level.doors) hud.objective.textContent = `Unlock door ${state.doorStage + 1} of ${level.doors}`;
