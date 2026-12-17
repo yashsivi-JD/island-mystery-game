@@ -1619,7 +1619,10 @@
     keys.add(key);
   });
   document.addEventListener("keyup", (event) => keys.delete(event.key.toLowerCase()));
-  window.addEventListener("blur", () => keys.clear());
+  window.addEventListener("blur", () => {
+    keys.clear();
+    document.querySelectorAll("#touch-controls .pressed").forEach((button) => button.classList.remove("pressed"));
+  });
   document.querySelectorAll("#touch-controls [data-key]").forEach((button) => {
     const key = button.dataset.key;
     button.addEventListener("pointerdown", (event) => {
