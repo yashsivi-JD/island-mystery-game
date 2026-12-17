@@ -344,6 +344,7 @@
     state.score = 0;
     state.levelScore = 0;
     saveProgress();
+    refreshHud();
     showStart();
     notify("Saved progress has been reset.");
   }
