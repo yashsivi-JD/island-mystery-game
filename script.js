@@ -277,7 +277,9 @@
   function saveProgress() {
     progress.score = state.score;
     progress.highestScore = Math.max(progress.highestScore, state.score);
-    progress.levelScores[state.level] = Math.max(progress.levelScores[state.level] || 0, state.levelScore);
+    if (state.levelScore > 0) {
+      progress.levelScores[state.level] = Math.max(progress.levelScores[state.level] || 0, state.levelScore);
+    }
     try {
       localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
     } catch (error) {
@@ -290,6 +292,8 @@
   }
 
   function showStart() {
+    const hasProgress = progress.score > 0 || progress.highestScore > 0 || progress.cluesCollected > 0 ||
+      progress.completed.length > 0 || progress.unlocked > 1 || Object.keys(progress.levelScores).length > 0;
     showModal("start", {
       kicker: "A NEW EXPEDITION",
       title: "ISLAND<br><em>MYSTERY</em>",
@@ -297,9 +301,37 @@
       footnote: `Expeditions complete: ${progress.completed.length} / 5 · Highest score: ${progress.highestScore}`,
       buttons: [
         { label: "CHOOSE A LEVEL", action: showLevelSelect },
-        { label: "HOW TO PLAY", secondary: true, action: showInstructions }
+        { label: "HOW TO PLAY", secondary: true, action: showInstructions },
+        ...(hasProgress ? [{ label: "RESET PROGRESS", secondary: true, action: showResetConfirmation }] : [])
       ]
     });
+  }
+
+  function showResetConfirmation() {
+    showModal("resetConfirmation", {
+      kicker: "CLEAR YOUR FIELD JOURNAL?",
+      title: "RESET<br><em>PROGRESS</em>",
+      copy: "This clears your total and highest scores, clue count, completed expeditions, and unlocked levels from this browser.",
+      footnote: "This cannot be undone.",
+      buttons: [
+        { label: "KEEP MY PROGRESS", action: showStart },
+        { label: "RESET EVERYTHING", secondary: true, action: resetProgress }
+      ]
+    });
+  }
+
+  function resetProgress() {
+    progress.score = 0;
+    progress.highestScore = 0;
+    progress.levelScores = {};
+    progress.cluesCollected = 0;
+    progress.completed = [];
+    progress.unlocked = 1;
+    state.score = 0;
+    state.levelScore = 0;
+    saveProgress();
+    showStart();
+    notify("Saved progress has been reset.");
   }
 
   function showLevelSelect() {
