@@ -65,6 +65,18 @@ cd island-mystery-game
 
 2. Open `index.html` in a modern web browser. No build step or dependencies are required.
 
+## ✅ Automated Checks
+
+Install Node.js 20 or later, then run:
+
+```bash
+node --check script.js
+node --check progress.js
+node --test
+```
+
+GitHub Actions runs the syntax check and tests on pushes and pull requests.
+
 ## 🎯 Objective
 
 Explore all five levels, collect clues and artifacts, solve puzzles, unlock secret locations, and complete the ultimate treasure hunt.
