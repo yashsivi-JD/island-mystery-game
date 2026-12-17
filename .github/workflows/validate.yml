@@ -21,3 +21,6 @@ jobs:
 
       - name: Check JavaScript syntax
         run: node --check script.js
+
+      - name: Test saved progress normalization
+        run: node --test
