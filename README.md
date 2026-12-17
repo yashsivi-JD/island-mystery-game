@@ -31,8 +31,10 @@ The objective is to explore the island, uncover its secrets, and discover the ul
 ## 🕹️ Controls
 
 - **Arrow Keys / WASD** – Move the player.
-- **Spacebar** – Perform available actions (if supported).
-- **Mouse Click** – Navigate menus and interact with buttons.
+- **E** – Collect nearby clues or interact with the exit.
+- **Spacebar** – Investigate nearby clues and objects.
+- **Mouse Click** – Navigate menus and use game buttons.
+- **Touch controls** – Move, collect, enter, and investigate on narrow screens.
 
 ## 🛠️ Technologies Used
 
