@@ -23,6 +23,10 @@ body {
 }
 
 button { font: inherit; }
+button:focus-visible, a:focus-visible, canvas:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
 
 .game-shell {
   width: min(1240px, calc(100% - 56px));
